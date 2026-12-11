@@ -1,0 +1,25 @@
+# Render Blueprint. A persistent disk needs a paid instance type; on a free plan accounts/credits reset on every deploy.
+services:
+  - type: web
+    name: nebula-os
+    runtime: node
+    plan: starter
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    healthCheckPath: /__nb/status
+    disk:
+      name: nebula-data
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_DIR
+        value: /var/data
+      - key: ULTRA_ADMIN_CODE
+        sync: false        # you set this in the Render dashboard; never commit it
+      - key: ACTIVITY_RETENTION_DAYS
+        value: "60"
+      # Optional, set in the dashboard only if you use them: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY,
+      # SUPABASE_BUCKET, YOUTUBE_API_KEY, GEMINI_API_KEY / ANTHROPIC_API_KEY, NOVA_PROVIDER, TURN_URLS,
+      # TURN_USERNAME, TURN_CREDENTIAL, MIRROR_HOSTS, NEBULA_TZ
